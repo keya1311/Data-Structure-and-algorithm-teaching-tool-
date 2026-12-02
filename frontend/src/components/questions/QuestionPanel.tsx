@@ -22,7 +22,7 @@ function QuestionField({
       {question.kind === "number" ? (
         <input
           id={question.id}
-          inputMode="numeric"
+          inputMode={question.integerOnly === false ? "decimal" : "numeric"}
           value={response}
           disabled={checked?.correct}
           aria-describedby={checked ? `${question.id}-feedback` : undefined}

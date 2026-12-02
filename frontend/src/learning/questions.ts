@@ -3,6 +3,7 @@ export interface PracticeQuestion {
   prompt: string;
   kind: "number" | "choice";
   answer: string;
+  integerOnly?: boolean;
   explanation: string;
   choices?: { value: string; label: string }[];
   mistakes?: Record<string, string>;
@@ -27,13 +28,16 @@ export function checkAnswer(
     };
   if (
     question.kind === "number" &&
-    (!Number.isFinite(Number(trimmed)) || !Number.isInteger(Number(trimmed)))
+    (!Number.isFinite(Number(trimmed)) ||
+      (question.integerOnly !== false && !Number.isInteger(Number(trimmed))))
   ) {
     return {
       response,
       correct: false,
       message:
-        "Use a whole-number index or count. Indexes can become -1 when the search interval is empty.",
+        question.integerOnly === false
+          ? "Enter a finite number."
+          : "Use a whole-number index or count. Indexes can become -1 when the search interval is empty.",
     };
   }
   const correct =
@@ -46,6 +50,6 @@ export function checkAnswer(
     correct,
     message: correct
       ? `Correct. ${question.explanation}`
-      : `${reason ?? "That answer does not match the current search state."} ${question.explanation} Try again before continuing.`,
+      : `${reason ?? "That answer does not match the current step."} ${question.explanation} Try again before continuing.`,
   };
 }

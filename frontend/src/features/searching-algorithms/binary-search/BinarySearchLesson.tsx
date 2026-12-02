@@ -3,19 +3,19 @@ import PracticeSimulation from "./PracticeSimulation";
 
 export default function BinarySearchLesson() {
   return (
-    <article aria-labelledby="binary-title">
-      <h1 id="binary-title" tabIndex={-1}>
-        Binary search
-      </h1>
-      <p>
-        Searching Algorithms · Three simulations, from watching to reasoning
-        independently.
-      </p>
-      <nav aria-label="Binary search lesson sections">
-        <a href="#book-demo">1. Book demonstration</a> ·{" "}
-        <a href="#guided-practice">2. Guided practice</a> ·{" "}
-        <a href="#challenge-practice">3. Independent challenge</a>
-      </nav>
+    <article className="algorithm-lesson" aria-labelledby="binary-title">
+      <div className="lesson-intro">
+        <p className="eyebrow">Searching algorithms / Essential</p>
+        <h1 id="binary-title" tabIndex={-1}>
+          Binary search
+        </h1>
+        <p>Watch it happen. Make the decisions. Try a harder problem.</p>
+        <nav className="lesson-nav" aria-label="Binary search lesson sections">
+          <a href="#book-demo">01 Watch</a>
+          <a href="#guided-practice">02 Practise</a>
+          <a href="#challenge-practice">03 Apply</a>
+        </nav>
+      </div>
       <section aria-labelledby="what-is-binary">
         <h2 id="what-is-binary">What is binary search?</h2>
         <p>
