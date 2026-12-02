@@ -314,7 +314,9 @@ export default function ArrayLesson<S extends ArrayStep>({
     definition.example.target,
   );
   return (
-    <article className="algorithm-lesson">
+    <article
+      className={`algorithm-lesson ${definition.category.toLowerCase()}-lesson`}
+    >
       <div className="lesson-intro">
         <p className="eyebrow">{definition.category} algorithms / Essential</p>
         <h1 tabIndex={-1}>{definition.title}</h1>
